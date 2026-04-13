@@ -1,0 +1,252 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+/* Mosaic collage grid */
+.hero__collage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  grid-template-areas:
+    "a a b c"
+    "d e f f"
+    "g h h i";
+  gap: 3px;
+  filter: sepia(0.4) saturate(0.5) brightness(0.45);
+  opacity: 0.6;
+}
+
+.hero__collage-cell {
+  overflow: hidden;
+}
+
+.hero__collage-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* bear: cowboy on right, bear on left, faces in upper third */
+.hero__collage-cell--1 {
+  grid-area: a;
+}
+.hero__collage-cell--1 img {
+  object-position: center 25%;
+}
+
+/* helicopter: aircraft and jumpers in upper half */
+.hero__collage-cell--2 {
+  grid-area: b;
+}
+.hero__collage-cell--2 img {
+  object-position: center 20%;
+}
+
+/* knight: knight on horseback upper-left, warrior lower-right */
+.hero__collage-cell--3 {
+  grid-area: c;
+}
+.hero__collage-cell--3 img {
+  object-position: 40% 30%;
+}
+
+/* sixgun: lone rider on horseback at top of frame */
+.hero__collage-cell--4 {
+  grid-area: d;
+}
+.hero__collage-cell--4 img {
+  object-position: center 20%;
+}
+
+/* steppe: rider with eagle, action center-left */
+.hero__collage-cell--5 {
+  grid-area: e;
+}
+.hero__collage-cell--5 img {
+  object-position: 35% center;
+}
+
+/* gunfight: cowboys on horseback, faces upper-center */
+.hero__collage-cell--6 {
+  grid-area: f;
+}
+.hero__collage-cell--6 img {
+  object-position: center 30%;
+}
+
+/* river: soldiers on left, boats center-right */
+.hero__collage-cell--7 {
+  grid-area: g;
+}
+.hero__collage-cell--7 img {
+  object-position: 40% 40%;
+}
+
+/* buffalo hunt: riders and buffalo, action in upper half */
+.hero__collage-cell--8 {
+  grid-area: h;
+}
+.hero__collage-cell--8 img {
+  object-position: center 30%;
+}
+
+/* conquistador: riders on left approaching temple on right */
+.hero__collage-cell--9 {
+  grid-area: i;
+}
+.hero__collage-cell--9 img {
+  object-position: 40% 40%;
+}
+
+/* Dark vignette overlay for text readability */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(13, 11, 9, 0.75) 0%,
+    rgba(13, 11, 9, 0.5) 50%,
+    rgba(13, 11, 9, 0.85) 100%
+  );
+  z-index: 1;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+  max-width: 720px;
+}
+
+.hero__tagline {
+  font-family: var(--font-typewriter);
+  font-size: 0.9rem;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 1.5rem;
+}
+
+.hero__title {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  background: linear-gradient(
+    135deg,
+    var(--color-text) 0%,
+    var(--color-accent) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero__subtitle {
+  font-size: 1.15rem;
+  color: var(--color-text-muted);
+  max-width: 540px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.6;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero__btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.85rem 2rem;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.hero__btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.hero__btn--primary:hover {
+  background-color: var(--color-accent-hover);
+  color: var(--color-bg);
+  transform: translateY(-1px);
+}
+
+.hero__btn--secondary {
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.hero__btn--secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.hero__scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.hero__scroll-hint span {
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--color-accent), transparent);
+  animation: pulse-down 2s ease-in-out infinite;
+}
+
+@keyframes pulse-down {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scaleY(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero__subtitle {
+    font-size: 1rem;
+  }
+
+  .hero__collage {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-areas:
+      "a a b"
+      "d e e"
+      "g h h";
+  }
+
+  .hero__collage-cell--3,
+  .hero__collage-cell--6,
+  .hero__collage-cell--9 {
+    display: none;
+  }
+}

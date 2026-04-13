@@ -1,0 +1,213 @@
+.books {
+  padding: 6rem 2rem;
+  background-color: var(--color-bg-alt);
+}
+
+.books__container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.books__header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.section-label {
+  font-family: var(--font-typewriter);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-text);
+}
+
+.books__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+}
+
+/* Individual book */
+.book {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.book--reverse {
+  grid-template-columns: 1fr 340px;
+}
+
+.book--reverse .book__cover-wrap {
+  order: 2;
+}
+
+.book--reverse .book__info {
+  order: 1;
+}
+
+/* Cover */
+.book__cover-wrap {
+  position: relative;
+  justify-self: center;
+}
+
+.book__cover-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(
+    ellipse,
+    rgba(200, 148, 74, 0.12) 0%,
+    transparent 70%
+  );
+  filter: blur(30px);
+  z-index: 0;
+}
+
+.book__cover {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 340px;
+  border-radius: 4px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(200, 148, 74, 0.1);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.book__cover:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(200, 148, 74, 0.2);
+}
+
+/* Info */
+.book__genre {
+  font-family: var(--font-typewriter);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+}
+
+.book__title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--color-text);
+  margin: 0.5rem 0 0.75rem;
+}
+
+.book__title-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.book__title-link:hover .book__title {
+  color: var(--color-accent);
+}
+
+.book__tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--color-accent);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.book__links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.book__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.7rem 1.5rem;
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.book__link:hover {
+  background-color: var(--color-accent-hover);
+  color: var(--color-bg);
+  transform: translateY(-1px);
+}
+
+.book__coming-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.7rem 1.5rem;
+  border: 1px dashed var(--color-border);
+  color: var(--color-text-muted);
+  border-radius: 2px;
+}
+
+.book__read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-top: 1.25rem;
+  transition:
+    color 0.2s ease,
+    gap 0.2s ease;
+}
+
+.book__read-more:hover {
+  color: var(--color-accent);
+  gap: 0.65rem;
+}
+
+@media (max-width: 900px) {
+  .book,
+  .book--reverse {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .book--reverse .book__cover-wrap,
+  .book--reverse .book__info {
+    order: unset;
+  }
+
+  .book__links {
+    justify-content: center;
+  }
+
+  .book__cover {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .books__list {
+    gap: 5rem;
+  }
+}
