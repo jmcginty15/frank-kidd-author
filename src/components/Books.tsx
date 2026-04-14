@@ -41,6 +41,8 @@ export default function Books() {
                   src={book.cover}
                   alt={`${book.title} book cover`}
                   className="book__cover"
+                  loading="lazy"
+                  decoding="async"
                 />
               </Link>
 

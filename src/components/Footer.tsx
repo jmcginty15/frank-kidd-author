@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="footer__inner">
         <Link to="/" className="footer__brand">
           <img
-            src="/images/pulp-west-logo.png"
+            src="/images/pulp-west-logo.webp"
             alt="Pulp West"
             className="footer__logo"
           />

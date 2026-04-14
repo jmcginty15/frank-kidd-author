@@ -31,7 +31,7 @@ export default function Header() {
       <div className="header__inner">
         <Link to="/" className="header__brand" onClick={close}>
           <img
-            src="/images/pulp-west-logo.png"
+            src="/images/pulp-west-logo.webp"
             alt="Pulp West"
             className="header__logo"
           />

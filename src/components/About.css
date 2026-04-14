@@ -116,3 +116,18 @@
     text-align: left;
   }
 }
+
+@media (max-width: 480px) {
+  .about {
+    padding: 4rem 1.25rem;
+  }
+
+  .about__bio {
+    font-size: 1rem;
+  }
+
+  .about__link {
+    font-size: 0.78rem;
+    padding: 0.6rem 1.1rem;
+  }
+}

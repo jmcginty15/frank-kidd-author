@@ -1,5 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import {
   ArrowLeft,
   ExternalLink,
@@ -8,6 +9,7 @@ import {
 } from "lucide-react";
 import { getBookBySlug } from "../data/books";
 import type { BookLink, BookTheme } from "../data/books";
+import { SITE_URL } from "../data/seo";
 import "./BookPage.css";
 
 const DEFAULT_THEME: BookTheme = {
@@ -78,98 +80,140 @@ export default function BookPage() {
     );
   }
 
+  const pageTitle = `${book.title} by Frank Kidd`;
+  const pageUrl = `${SITE_URL}/book/${book.slug}`;
+  const coverUrl = `${SITE_URL}${book.cover}`;
+
   return (
-    <article className="bookpage">
-      <div className="bookpage__container">
-        <Link to="/#books" className="bookpage__back">
-          <ArrowLeft size={18} />
-          All Books
-        </Link>
+    <>
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={book.description} />
+        <link rel="canonical" href={pageUrl} />
 
-        <div className="bookpage__layout">
-          <div className="bookpage__cover-wrap">
-            <img
-              src={book.cover}
-              alt={`${book.title} book cover`}
-              className="bookpage__cover"
-            />
-          </div>
+        <meta property="og:type" content="book" />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={book.description} />
+        <meta property="og:image" content={coverUrl} />
+        <meta property="og:site_name" content="Frank Kidd" />
 
-          <div className="bookpage__content">
-            <span className="bookpage__genre">{book.genre}</span>
-            <h1 className="bookpage__title">{book.title}</h1>
-            <p className="bookpage__tagline">{book.tagline}</p>
-            <p className="bookpage__author">by Frank Kidd</p>
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={book.description} />
+        <meta name="twitter:image" content={coverUrl} />
 
-            <div className="bookpage__blurb">
-              {book.blurb.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Book",
+            name: book.title,
+            description: book.description,
+            genre: book.genre,
+            image: coverUrl,
+            url: pageUrl,
+            author: {
+              "@type": "Person",
+              name: "Frank Kidd",
+              url: SITE_URL,
+            },
+          })}
+        </script>
+      </Helmet>
+      <article className="bookpage">
+        <div className="bookpage__container">
+          <Link to="/#books" className="bookpage__back">
+            <ArrowLeft size={18} />
+            All Books
+          </Link>
+
+          <div className="bookpage__layout">
+            <div className="bookpage__cover-wrap">
+              <img
+                src={book.cover}
+                alt={`${book.title} book cover`}
+                className="bookpage__cover"
+                decoding="async"
+              />
             </div>
 
-            <div className="bookpage__actions">
-              {book.links
-                .filter(
-                  (link) => !(book.audiobook && link.icon === "headphones"),
-                )
-                .map((link) => (
+            <div className="bookpage__content">
+              <span className="bookpage__genre">{book.genre}</span>
+              <h1 className="bookpage__title">{book.title}</h1>
+              <p className="bookpage__tagline">{book.tagline}</p>
+              <p className="bookpage__author">by Frank Kidd</p>
+
+              <div className="bookpage__blurb">
+                {book.blurb.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+
+              <div className="bookpage__actions">
+                {book.links
+                  .filter(
+                    (link) => !(book.audiobook && link.icon === "headphones"),
+                  )
+                  .map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.url}
+                      className="bookpage__btn"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <LinkIcon type={link.icon} />
+                      {link.label}
+                    </a>
+                  ))}
+                {book.audiobookComingSoon && (
+                  <span className="bookpage__coming-soon">
+                    <Headphones size={16} />
+                    Audiobook Coming Soon
+                  </span>
+                )}
+              </div>
+
+              {book.audiobook && (
+                <div className="bookpage__audiobook">
                   <a
-                    key={link.label}
-                    href={link.url}
-                    className="bookpage__btn"
+                    href={book.audiobook.links[0]?.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="bookpage__audiobook-link"
                   >
-                    <LinkIcon type={link.icon} />
-                    {link.label}
+                    <img
+                      src={book.audiobook.cover}
+                      alt={`${book.title} audiobook cover`}
+                      className="bookpage__audiobook-cover"
+                      decoding="async"
+                    />
                   </a>
-                ))}
-              {book.audiobookComingSoon && (
-                <span className="bookpage__coming-soon">
-                  <Headphones size={16} />
-                  Audiobook Coming Soon
-                </span>
-              )}
-            </div>
-
-            {book.audiobook && (
-              <div className="bookpage__audiobook">
-                <a
-                  href={book.audiobook.links[0]?.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bookpage__audiobook-link"
-                >
-                  <img
-                    src={book.audiobook.cover}
-                    alt={`${book.title} audiobook cover`}
-                    className="bookpage__audiobook-cover"
-                  />
-                </a>
-                <div className="bookpage__audiobook-info">
-                  <span className="bookpage__audiobook-label">
-                    Also Available in Audio Format
-                  </span>
-                  <div className="bookpage__audiobook-buttons">
-                    {book.audiobook.links.map((link) => (
-                      <a
-                        key={link.label}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="bookpage__btn"
-                      >
-                        <LinkIcon type={link.icon} />
-                        {link.label}
-                      </a>
-                    ))}
+                  <div className="bookpage__audiobook-info">
+                    <span className="bookpage__audiobook-label">
+                      Also Available in Audio Format
+                    </span>
+                    <div className="bookpage__audiobook-buttons">
+                      {book.audiobook.links.map((link) => (
+                        <a
+                          key={link.label}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bookpage__btn"
+                        >
+                          <LinkIcon type={link.icon} />
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </>
   );
 }

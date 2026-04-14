@@ -13,6 +13,7 @@ export interface Book {
   slug: string;
   title: string;
   tagline: string;
+  description: string;
   genre: string;
   cover: string;
   blurb: string[];
@@ -31,8 +32,10 @@ export const books: Book[] = [
     slug: "once-upon-a-time-in-argentina",
     title: "Once Upon a Time in Argentina",
     tagline: "Seven Mercenaries, Illegal Chinese Fishing, An Ocean of Blood!!",
+    description:
+      "Part military thriller, part hangout novel, part neo-western — OUATIA follows a disgraced Marine Raider recruited for a maritime security detail in Argentina, policing illegal fishing with deadly force.",
     genre: "Military Thriller / Neo-Western",
-    cover: "/images/ouatia-cover.png",
+    cover: "/images/ouatia-cover.webp",
     blurb: [
       "Every year, thousands of Chinese fishing vessels descend on Argentina's territorial waters to fish them dry causing billions of dollars of untold ecological and economic damage.",
       "Ryan McGowan, a disgraced Marine Raider, yearns for a second chance at adventure before fluorescent depression kills him.",
@@ -43,7 +46,7 @@ export const books: Book[] = [
     links: [
       {
         label: "Buy on Amazon",
-        url: "https://www.amazon.com/Once-Upon-Time-Argentina-Frank/dp/1966847033/ref=sr_1_2?crid=7DE69LNCC0RJ&dib=eyJ2IjoiMSJ9.EekfrziNgJtX2FR9g5CN6Avq2X9LQobgw0iPTUTkz1eCz-OMtIaPQUP0V575YnG8.09dQRBQR9b6Rl4T537tg2-KM44lQbNh3j7Sjl1DXtdc&dib_tag=se&keywords=once+upon+a+time+in+argentina+frank+kidd&nsdOptOutParam=true&qid=1776095896&sprefix=once++frank+kidd%2Caps%2C168&sr=8-2",
+        url: "https://www.amazon.com/dp/1966847033",
         icon: "cart",
       },
     ],
@@ -69,8 +72,10 @@ export const books: Book[] = [
     slug: "medicine-woman",
     title: "Medicine Woman",
     tagline: "A One Man War in the Rockies... A Woman Worth Fighting For",
+    description:
+      "Mountain man Levi Thurston must seek out a Blackfoot Medicine Woman to lift a curse, only to find himself caught in the middle of warring tribes — and an unexpected love.",
     genre: "Western / Frontier Fiction",
-    cover: "/images/medicine-woman-cover.png",
+    cover: "/images/medicine-woman-cover.webp",
     blurb: [
       "Levi Thurston: mountain man, wanderer, Indian fighter. He haunts the wide open places of a newly opened West. His only companions… a reluctant coydog and a Hawken rifle.",
       "When he is ambushed by Ute warriors, Levi takes shelter in a sacred burial ground. Convinced he has caught a curse, he must seek out a Blackfoot Medicine Woman, the young and beautiful Apaniaki, daughter of Chief Black Crow to help lift it.",
@@ -78,8 +83,8 @@ export const books: Book[] = [
     ],
     links: [
       {
-        label: "Buy on Amazon",
-        url: "https://www.amazon.com/Medicine-Woman-Frank-Kidd/dp/1966847017/ref=sr_1_1?crid=2FX31VXPRU118&dib=eyJ2IjoiMSJ9.HSN9YtQ3mcCIv661MOTfVQ.8YpVv42CAK2Tp6S6otjk4TnNfCcVLeFGwWJAzZbk61M&dib_tag=se&keywords=medicine+woman+frank+kidd&qid=1776095808&sprefix=medicine+woman+frank+%2Caps%2C198&sr=8-1",
+        label: "Buy Now",
+        url: "https://books2read.com/u/mvgAOJ",
         icon: "cart",
       },
       {
@@ -89,7 +94,7 @@ export const books: Book[] = [
       },
     ],
     audiobook: {
-      cover: "/images/medicine-woman-audiobook-cover.png",
+      cover: "/images/medicine-woman-audiobook-cover.webp",
       links: [
         {
           label: "Listen on Audible",

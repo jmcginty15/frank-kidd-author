@@ -8,7 +8,13 @@ export default function About() {
       <div className="about__container">
         <div className="about__portrait-col">
           <div className="about__portrait-wrap">
-            <img src={bioPhoto} alt="Frank Kidd" className="about__portrait" />
+            <img
+              src={bioPhoto}
+              alt="Frank Kidd"
+              className="about__portrait"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </div>
 
@@ -57,7 +63,7 @@ export default function About() {
               rel="noopener noreferrer"
             >
               <img
-                src="/images/pulp-west-logo.png"
+                src="/images/pulp-west-logo.webp"
                 alt=""
                 className="about__link-icon"
               />

@@ -1,16 +1,16 @@
 import "./Hero.css";
 
 const collageImages = [
-  { src: "/images/collage/fka-bear.jpeg", alt: "Bear encounter" },
-  { src: "/images/collage/fka-helicopter.jpg", alt: "Helicopter operation" },
-  { src: "/images/collage/fka-knight.jpg", alt: "Knight in battle" },
-  { src: "/images/collage/fka-sixgun.jpg", alt: "Lone rider in the snow" },
-  { src: "/images/collage/fka-steppe.jpg", alt: "Eagle hunter on the steppe" },
-  { src: "/images/collage/fka-gunfight.jpg", alt: "Western gunfight" },
-  { src: "/images/collage/fka-river.jpg", alt: "Jungle river ambush" },
-  { src: "/images/collage/fka-buffalo-hunt.jpg", alt: "Buffalo hunt" },
+  { src: "/images/collage/fka-bear.webp", alt: "Bear encounter" },
+  { src: "/images/collage/fka-helicopter.webp", alt: "Helicopter operation" },
+  { src: "/images/collage/fka-knight.webp", alt: "Knight in battle" },
+  { src: "/images/collage/fka-sixgun.webp", alt: "Lone rider in the snow" },
+  { src: "/images/collage/fka-steppe.webp", alt: "Eagle hunter on the steppe" },
+  { src: "/images/collage/fka-gunfight.webp", alt: "Western gunfight" },
+  { src: "/images/collage/fka-river.webp", alt: "Jungle river ambush" },
+  { src: "/images/collage/fka-buffalo-hunt.webp", alt: "Buffalo hunt" },
   {
-    src: "/images/collage/fka-conquistador.jpg",
+    src: "/images/collage/fka-conquistador.webp",
     alt: "Conquistador expedition",
   },
 ];
@@ -24,7 +24,7 @@ export default function Hero() {
             key={i}
             className={`hero__collage-cell hero__collage-cell--${i + 1}`}
           >
-            <img src={img.src} alt="" loading="eager" />
+            <img src={img.src} alt="" decoding="async" />
           </div>
         ))}
       </div>
