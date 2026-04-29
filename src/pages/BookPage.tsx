@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { getBookBySlug } from "../data/books";
 import type { BookLink, BookTheme } from "../data/books";
-import { SITE_URL } from "../data/seo";
+import { SITE_URL, AUTHOR_NAME } from "../data/seo";
 import "./BookPage.css";
 
 const DEFAULT_THEME: BookTheme = {
@@ -80,9 +80,67 @@ export default function BookPage() {
     );
   }
 
-  const pageTitle = `${book.title} by Frank Kidd`;
+  const pageTitle = `${book.title} by ${AUTHOR_NAME}`;
   const pageUrl = `${SITE_URL}/book/${book.slug}`;
   const coverUrl = `${SITE_URL}${book.cover}`;
+
+  const bookSchema = {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    name: book.title,
+    description: book.description,
+    genre: book.genre,
+    image: coverUrl,
+    url: pageUrl,
+    inLanguage: "en-US",
+    author: {
+      "@type": "Person",
+      name: AUTHOR_NAME,
+      url: SITE_URL,
+    },
+    workExample: book.links.map((link) => ({
+      "@type": "Book",
+      bookFormat:
+        link.icon === "headphones" || link.icon === "apple"
+          ? "https://schema.org/AudiobookFormat"
+          : "https://schema.org/EBook",
+      potentialAction: {
+        "@type": "BuyAction",
+        target: link.url,
+      },
+    })),
+    offers: book.links.map((link) => ({
+      "@type": "Offer",
+      url: link.url,
+      availability: "https://schema.org/InStock",
+      seller: { "@type": "Organization", name: link.label },
+    })),
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Books",
+        item: `${SITE_URL}/#books`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: book.title,
+        item: pageUrl,
+      },
+    ],
+  };
 
   return (
     <>
@@ -96,28 +154,19 @@ export default function BookPage() {
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={book.description} />
         <meta property="og:image" content={coverUrl} />
-        <meta property="og:site_name" content="Frank Kidd" />
+        <meta property="og:site_name" content={AUTHOR_NAME} />
+        <meta property="og:locale" content="en_US" />
+        <meta property="book:author" content={AUTHOR_NAME} />
+        <meta property="book:tag" content={book.genre} />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={book.description} />
         <meta name="twitter:image" content={coverUrl} />
 
+        <script type="application/ld+json">{JSON.stringify(bookSchema)}</script>
         <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Book",
-            name: book.title,
-            description: book.description,
-            genre: book.genre,
-            image: coverUrl,
-            url: pageUrl,
-            author: {
-              "@type": "Person",
-              name: "Frank Kidd",
-              url: SITE_URL,
-            },
-          })}
+          {JSON.stringify(breadcrumbSchema)}
         </script>
       </Helmet>
       <article className="bookpage">

@@ -6,6 +6,8 @@ import ScrollToHash from "./components/ScrollToHash";
 import HomePage from "./pages/HomePage";
 import BookPage from "./pages/BookPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import { SpeedInsights } from "@vercel/speed-insights/react";
+import { Analytics } from "@vercel/analytics/react";
 
 export default function App() {
   return (
@@ -19,6 +21,8 @@ export default function App() {
             <Route path="/book/:slug" element={<BookPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
+          <SpeedInsights />
+          <Analytics />
         </main>
         <Footer />
       </BrowserRouter>

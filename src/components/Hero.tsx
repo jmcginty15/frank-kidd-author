@@ -1,30 +1,27 @@
 import "./Hero.css";
 
 const collageImages = [
-  { src: "/images/collage/fka-bear.webp", alt: "Bear encounter" },
-  { src: "/images/collage/fka-helicopter.webp", alt: "Helicopter operation" },
-  { src: "/images/collage/fka-knight.webp", alt: "Knight in battle" },
-  { src: "/images/collage/fka-sixgun.webp", alt: "Lone rider in the snow" },
-  { src: "/images/collage/fka-steppe.webp", alt: "Eagle hunter on the steppe" },
-  { src: "/images/collage/fka-gunfight.webp", alt: "Western gunfight" },
-  { src: "/images/collage/fka-river.webp", alt: "Jungle river ambush" },
-  { src: "/images/collage/fka-buffalo-hunt.webp", alt: "Buffalo hunt" },
-  {
-    src: "/images/collage/fka-conquistador.webp",
-    alt: "Conquistador expedition",
-  },
+  "/images/collage/fka-bear.webp",
+  "/images/collage/fka-helicopter.webp",
+  "/images/collage/fka-knight.webp",
+  "/images/collage/fka-sixgun.webp",
+  "/images/collage/fka-steppe.webp",
+  "/images/collage/fka-gunfight.webp",
+  "/images/collage/fka-river.webp",
+  "/images/collage/fka-buffalo-hunt.webp",
+  "/images/collage/fka-conquistador.webp",
 ];
 
 export default function Hero() {
   return (
     <section className="hero">
       <div className="hero__collage" aria-hidden="true">
-        {collageImages.map((img, i) => (
+        {collageImages.map((src, i) => (
           <div
-            key={i}
+            key={src}
             className={`hero__collage-cell hero__collage-cell--${i + 1}`}
           >
-            <img src={img.src} alt="" decoding="async" />
+            <img src={src} alt="" decoding="async" />
           </div>
         ))}
       </div>
