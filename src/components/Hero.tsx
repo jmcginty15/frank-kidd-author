@@ -30,7 +30,38 @@ export default function Hero() {
         <p className="hero__tagline">
           Adventure &amp; Romance in the Pulp Tradition
         </p>
-        <h1 className="hero__title">Frank Kidd</h1>
+        <h1 className="hero__title">
+          <span className="hero__title-text">Frank Kidd</span>
+          <svg
+            className="hero__title-svg"
+            viewBox="0 0 600 120"
+            preserveAspectRatio="xMidYMid meet"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient
+                id="hero-title-gradient"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="#e8dfd4" />
+                <stop offset="100%" stopColor="#c8944a" />
+              </linearGradient>
+            </defs>
+            <text
+              x="300"
+              y="60"
+              textAnchor="middle"
+              dominantBaseline="central"
+              fill="url(#hero-title-gradient)"
+            >
+              Frank Kidd
+            </text>
+          </svg>
+        </h1>
         <p className="hero__subtitle">
           Author &amp; Screenwriter — Westerns, Military Thrillers, and
           Historical Adventure
