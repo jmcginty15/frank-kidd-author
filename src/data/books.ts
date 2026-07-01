@@ -49,8 +49,27 @@ export const books: Book[] = [
         url: "https://www.amazon.com/dp/1966847033",
         icon: "cart",
       },
+      {
+        label: "Listen on Audible",
+        url: "https://www.audible.com/pd/B0H72LXCDR/?source_code=AUDFPWS0223189MWU-BK-ACX0-518413&ref=acx_bty_BK_ACX0_518413_pd_us",
+        icon: "headphones",
+      },
     ],
-    audiobookComingSoon: true,
+    audiobook: {
+      cover: "/images/ouatia-audiobook-cover.webp",
+      links: [
+        {
+          label: "Listen on Audible",
+          url: "https://www.audible.com/pd/B0H72LXCDR/?source_code=AUDFPWS0223189MWU-BK-ACX0-518413&ref=acx_bty_BK_ACX0_518413_pd_us",
+          icon: "headphones",
+        },
+        {
+          label: "Listen on Apple Books",
+          url: "https://books.apple.com/us/audiobook/once-upon-a-time-in-argentina-unabridged/id6786331733",
+          icon: "apple",
+        },
+      ],
+    },
     theme: {
       "--color-bg": "#132c44",
       "--color-bg-alt": "#1a3a58",
