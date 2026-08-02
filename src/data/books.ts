@@ -1,7 +1,7 @@
 export interface BookLink {
   label: string;
   url: string;
-  icon: "cart" | "headphones" | "apple" | "external";
+  icon: "cart" | "headphones" | "apple" | "audible" | "external";
 }
 
 export interface BookTheme {
@@ -45,13 +45,13 @@ export const books: Book[] = [
     ],
     links: [
       {
-        label: "Buy on Amazon",
-        url: "https://www.amazon.com/dp/1966847033",
+        label: "Read Now",
+        url: "https://payhip.com/b/sVMHl",
         icon: "cart",
       },
       {
-        label: "Listen on Audible",
-        url: "https://www.audible.com/pd/B0H72LXCDR/?source_code=AUDFPWS0223189MWU-BK-ACX0-518413&ref=acx_bty_BK_ACX0_518413_pd_us",
+        label: "Listen Now",
+        url: "https://payhip.com/b/shAOo",
         icon: "headphones",
       },
     ],
@@ -59,9 +59,14 @@ export const books: Book[] = [
       cover: "/images/ouatia-audiobook-cover.webp",
       links: [
         {
+          label: "Listen Now",
+          url: "https://payhip.com/b/shAOo",
+          icon: "headphones",
+        },
+        {
           label: "Listen on Audible",
           url: "https://www.audible.com/pd/B0H72LXCDR/?source_code=AUDFPWS0223189MWU-BK-ACX0-518413&ref=acx_bty_BK_ACX0_518413_pd_us",
-          icon: "headphones",
+          icon: "audible",
         },
         {
           label: "Listen on Apple Books",
@@ -102,12 +107,12 @@ export const books: Book[] = [
     ],
     links: [
       {
-        label: "Buy Now",
-        url: "https://books2read.com/u/mvgAOJ",
+        label: "Read Now",
+        url: "https://payhip.com/b/4nxO5",
         icon: "cart",
       },
       {
-        label: "Listen on Audible",
+        label: "Listen Now",
         url: "https://www.audible.com/pd/B0GWNJW1D7/?source_code=AUDFPWS0223189MWU-BK-ACX0-505188&ref=acx_bty_BK_ACX0_505188_pd_us",
         icon: "headphones",
       },
@@ -118,7 +123,7 @@ export const books: Book[] = [
         {
           label: "Listen on Audible",
           url: "https://www.audible.com/pd/B0GWNJW1D7/?source_code=AUDFPWS0223189MWU-BK-ACX0-505188&ref=acx_bty_BK_ACX0_505188_pd_us",
-          icon: "headphones",
+          icon: "audible",
         },
         {
           label: "Listen on Apple Books",
