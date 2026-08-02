@@ -54,18 +54,20 @@ export default function Books() {
                 <p className="book__tagline">{book.tagline}</p>
 
                 <div className="book__links">
-                  {book.links.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.url}
-                      className="book__link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <LinkIcon type={link.icon} />
-                      {link.label}
-                    </a>
-                  ))}
+                  {book.links
+                    .filter((link) => link.icon !== "amazon")
+                    .map((link) => (
+                      <a
+                        key={link.label}
+                        href={link.url}
+                        className="book__link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <LinkIcon type={link.icon} />
+                        {link.label}
+                      </a>
+                    ))}
                   {book.audiobookComingSoon && (
                     <span className="book__coming-soon">
                       <Headphones size={16} />

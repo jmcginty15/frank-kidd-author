@@ -1,7 +1,7 @@
 export interface BookLink {
   label: string;
   url: string;
-  icon: "cart" | "headphones" | "apple" | "audible" | "external";
+  icon: "cart" | "headphones" | "apple" | "audible" | "amazon" | "external";
 }
 
 export interface BookTheme {
@@ -48,6 +48,11 @@ export const books: Book[] = [
         label: "Read Now",
         url: "https://payhip.com/b/sVMHl",
         icon: "cart",
+      },
+      {
+        label: "Buy on Amazon",
+        url: "https://www.amazon.com/Once-Upon-Time-Argentina-Frank/dp/1966847033",
+        icon: "amazon",
       },
       {
         label: "Listen Now",
@@ -110,6 +115,11 @@ export const books: Book[] = [
         label: "Read Now",
         url: "https://payhip.com/b/4nxO5",
         icon: "cart",
+      },
+      {
+        label: "Buy on Amazon",
+        url: "https://www.amazon.com/Medicine-Woman-Frank-Kidd/dp/1966847017",
+        icon: "amazon",
       },
       {
         label: "Listen Now",
